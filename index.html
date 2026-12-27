@@ -2457,7 +2457,7 @@ var SUPA_KEY = "sb_publishable_TQS7y7fraABEu8z-JR89Zw__vSxRjqX";    // <-- حط 
   };
   window.addEventListener("online", sync);
   document.addEventListener("visibilitychange", function(){ if(!document.hidden) sync(); });
-  sb.auth.getSession().then(function(s){ if(s.data.session) sync(); else login(); });
+  sb.auth.getSession().then(function(s){ if(s.data.session) sync(); else if(navigator.onLine && !s.error) login(); else status("📴 من غير نت، الحفظ على الجهاز"); });
 })();
 </script>
 </body>
